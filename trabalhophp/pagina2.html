@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <header>
+        <h1>Brilho no olhar</h1>
+        <img src="img/aliancas.png" alt="Alianças" id="aliancas">
+        <h2>Veja as principais tendências e escolha a sua...</h2>
+        
+    </header>
+    
+    <div class="ela">
+        <img src="img/mulher1.png" alt="Mulher" id="mulher">
+        <section>
+            <div class="container">
+            <h1>LOGIN</h1>
+            <p id="mensagem">Digite usuário e senha.</p>
+            <input type="text" id="nome" placeholder="Usuário"><br><br>
+            <input type="password" id="senha" placeholder="Senha"><br><br>
+            <button onclick="verificarPalavra()" id="botao">Verificar</button>
+            </div>
+        </section>
+    </div>
+    <footer>
+        &COPY;2025 Brilho no olhar. Todos os direitos reservados.<br><br>
+        <a href="https://www.instagram.com/gl.artliv?igsh=MWp4N3E5enNsNW1oaQ==">
+            <img src="img/faviconInstagram.ico" alt="Instagram" id="insta"></a>
+    </footer>
+    
+    <script>
+    function verificarPalavra() {
+    const nomes = [{nome:"Lilian", senha:123}, {nome:"Gabriela", senha:1234}, {nome:"André", senha:12345} ];
+    const usuario  = document.getElementById("nome").value;
+    const password = document.getElementById("senha").value;
+    const mensagem = document.getElementById("mensagem");
+    const Original = "Digite usuário e senha.";
+    let encontrado = false;
+    for( let  i=0;  i < nomes.length;  i++){
+        if(usuario == nomes[i].nome && password == nomes[i].senha ){
+            encontrado = true;
+            setTimeout(() => {
+         mensagem.innerHTML = "Redirecionando...";
+        window.location.href ="pagina2.html";
+    },3000);
+}
+    }
+    if(!encontrado){
+        setTimeout(() => {
+        mensagem.innerHTML = "Login ou senha incorretos, tente novamente.";
+        //Limpa os campos logo ao clicar
+        document.getElementById("nome").value = "";
+        document.getElementById("senha").value = "";
+                },2000);
+            }
+        }
+    </script>
+   
+</body>
+</html>
